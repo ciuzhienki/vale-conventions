@@ -1,0 +1,9 @@
+# region TEMPLATE MANAGED
+# Project tools and tasks. `.config/mise/conf.d/` holds some template defaults; matching task names here override them.
+# Name tasks `<action>:<target>`, or `<action>` alone if it has no target. Each group (`fmt`, `lint`, `check`, `build`, `test`, `coverage`) runs all `<group>:*` tasks; use another `<action>` to opt out.
+# Keep a task to three lines of plain commands that run in Bash, and move logic to a script `scripts/<name>`, replacing `:` with `/` (e.g., `lint:size` -> `scripts/lint/size`).
+# endregion
+
+[tasks."test:rules"]
+description = "Run the tests of the rules; a rule that no test triggers fails"
+run = "vale --no-global test --coverage conventions"

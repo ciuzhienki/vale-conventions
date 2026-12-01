@@ -1,0 +1,19 @@
+# Publishes the package for the tag that `mise run release` makes, as Std does: conventions.zip holds conventions/ with LICENSE.txt, and Vale names the package after the archive.
+name: release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: git archive --format=zip --prefix=conventions/ --add-file=LICENSE.txt -o conventions.zip HEAD:conventions
+      - run: gh release create "$GITHUB_REF_NAME" conventions.zip --verify-tag --generate-notes
+        env:
+          GH_TOKEN: ${{ github.token }}

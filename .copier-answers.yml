@@ -1,0 +1,13 @@
+# TEMPLATE MANAGED
+# Copier writes this file.
+_commit: 66392d6
+_src_path: https://github.com/ciuzhienki/template.git
+deploy: false
+description: A Vale style for technical and academic English, in documents and in
+    the comments of code.
+languages: []
+license: mit
+pandoc: false
+project_name: Vale Conventions
+project_slug: vale-conventions
+web: false
